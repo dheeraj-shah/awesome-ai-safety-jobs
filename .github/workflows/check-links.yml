@@ -1,0 +1,47 @@
+name: Check directory links
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Report links needing a manual check
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          urls = sorted(set(re.findall(r'^- \[[^\]]+\]\((https://[^)\s]+)\)', Path('README.md').read_text(), re.M)))
+          if not urls:
+              raise SystemExit('No directory entries found in README.md')
+          flagged = []
+          for url in urls:
+              request = Request(url, headers={'User-Agent': 'AwesomeAiSafetyJobsLinkCheck/1.0', 'Range': 'bytes=0-1023'})
+              try:
+                  with urlopen(request, timeout=8) as response:
+                      if not response.url.startswith('https://'):
+                          flagged.append((url, 'Redirected away from HTTPS'))
+              except HTTPError as exc:
+                  flagged.append((url, f'HTTP {exc.code}'))
+              except (URLError, TimeoutError, OSError, ValueError):
+                  flagged.append((url, 'Could not reach URL'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              print(f'### Checked {len(urls)} directory links', file=summary)
+              if not flagged:
+                  print('No links flagged.', file=summary)
+              for url, reason in flagged:
+                  print(f'- {reason}: {url}', file=summary)
+              if flagged:
+                  print('\nCheck these URLs in a browser before removing anything. Some sites block automated requests.', file=summary)
+          PY
