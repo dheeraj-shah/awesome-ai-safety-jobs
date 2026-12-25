@@ -12,13 +12,7 @@ A curated directory of job boards, fellowships, companies, and courses in AI saf
 ## Job boards
 
 - [80,000 Hours: AI Safety & Policy](https://jobs.80000hours.org/?refinementList%5Btags_area%5D%5B0%5D=AI+safety+%26+policy) - Curated research, policy, and operations roles across the AI safety ecosystem.
-- [AI Evals Jobs](https://aievalsjobs.com/browse/jobs/) - Jobs in model evaluation, interpretability, and safeguards.
-- [AI Safety Bridge](https://aisafetybridge.com/jobs) - AI safety research, engineering, policy, and operations roles with focus and location filters.
-- [AI Safety Careers](https://aisafetycareers.org/) - AI safety and security roles with remote-work and employer filters.
-- [All Tech Is Human](https://alltechishuman.org/responsible-tech-job-board) - Responsible technology roles, including AI policy and trust and safety.
-- [CyberJobs.ai](https://cyberjobs.ai/) - AI security engineering, research, and governance roles.
-- [GRC Careers: AI Policy Jobs](https://www.ai-governance-jobs.com/ai-policy-jobs/) - Enterprise AI policy, governance, and compliance roles.
-- [Probably Good](https://jobs.probablygood.org/) - Impact-focused job board with an AI safety and policy filter.
+- [AI Safety & Security Careers](https://aisafetycareers.org/) - A job board for technical AI safety, AI alignment research, AI security engineering, model evaluations, AI policy, and AI governance. Filter for remote jobs, visa sponsorship, salary, seniority, and internships.
 
 ## Fellowships
 
