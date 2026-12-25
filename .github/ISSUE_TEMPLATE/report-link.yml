@@ -1,0 +1,21 @@
+name: Report a broken or stale link
+description: Help keep an existing listing accurate
+title: "Fix link: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Affected entry or URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What changed?
+      description: Tell us what you saw, such as a broken link or a discontinued course.
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Official replacement URL, if known
